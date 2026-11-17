@@ -28,6 +28,23 @@
   gap: 2rem;
 }
 
+.pular-conteudo {
+  position: absolute;
+  z-index: 100;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.65rem 1rem;
+  transform: translateY(-160%);
+  border-radius: 0.4rem;
+  background: #fff;
+  color: var(--cor-titulo);
+  font-weight: 700;
+}
+
+.pular-conteudo:focus {
+  transform: translateY(0);
+}
+
 .marca {
   display: flex;
   align-items: center;
@@ -62,6 +79,11 @@
 }
 
 .busca-site input::placeholder { color: var(--cor-texto-suave); }
+
+.busca-site input:focus-visible {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: -3px;
+}
 
 .busca-site button {
   width: 3.5rem;

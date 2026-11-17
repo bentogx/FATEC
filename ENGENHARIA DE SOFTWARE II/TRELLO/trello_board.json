@@ -1,0 +1,493 @@
+{
+  "board": {
+    "name": "MATHARAZZO DOLLS ACESSÍVEL — Engenharia de Software II",
+    "desc": "Projeto de Engenharia de Software II: módulo de acessibilidade visual da loja Matharazzo Dolls (Angular). Metodologia Scrum, 3 sprints.\n\nFluxo: Product Backlog → Sprint Backlog → Em andamento → Em testes → Concluído. Impedimentos ficam em lista própria."
+  },
+  "labels": [
+    {
+      "name": "Prioridade Alta",
+      "color": "red"
+    },
+    {
+      "name": "Prioridade Média",
+      "color": "orange"
+    },
+    {
+      "name": "Sprint 1",
+      "color": "blue"
+    },
+    {
+      "name": "Sprint 2",
+      "color": "purple"
+    },
+    {
+      "name": "Sprint 3",
+      "color": "pink"
+    },
+    {
+      "name": "Desenvolvimento",
+      "color": "lime"
+    },
+    {
+      "name": "Teste",
+      "color": "sky"
+    },
+    {
+      "name": "Impedimento",
+      "color": "yellow"
+    }
+  ],
+  "lists": [
+    {
+      "name": "1 - Product Backlog",
+      "cards": [
+        "US01",
+        "US02",
+        "US03",
+        "US04",
+        "US05",
+        "US06",
+        "US07",
+        "US08",
+        "US09"
+      ]
+    },
+    {
+      "name": "2 - Sprint Backlog",
+      "cards": [
+        "US01",
+        "US02",
+        "US03",
+        "US04"
+      ]
+    },
+    {
+      "name": "3 - Em andamento",
+      "cards": [
+        "DEV"
+      ]
+    },
+    {
+      "name": "4 - Em testes",
+      "cards": [
+        "TEST"
+      ]
+    },
+    {
+      "name": "5 - Concluído",
+      "cards": [
+        "US01",
+        "US02",
+        "US03",
+        "US04",
+        "US05",
+        "US06",
+        "US07",
+        "US08"
+      ]
+    },
+    {
+      "name": "6 - Impedimentos",
+      "cards": [
+        "IMP01",
+        "IMP02"
+      ]
+    }
+  ],
+  "cards": {
+    "US01": {
+      "title": "US01 — Criar botão de acessibilidade",
+      "desc": "**HISTÓRIA DE USUÁRIO**\nComo usuário da loja Matharazzo Dolls, quero acessar um botão de acessibilidade para adaptar a visualização do site às minhas necessidades.\n\n**OBJETIVO**\nDisponibilizar um botão fixo na lateral da tela, presente em todas as páginas, que permita abrir e fechar o painel de acessibilidade.\n\n**CRITÉRIOS DE ACEITAÇÃO**\n- O botão deve aparecer em todas as páginas (fixo na lateral direita).\n- Ao clicar, o painel de acessibilidade deve abrir.\n- O painel deve apresentar os modos de visualização.\n- Deve ser possível fechar o painel (botão ×, clique no botão \"Aa\" ou tecla Esc).\n- O recurso não deve prejudicar a navegação.\n\n**PRIORIDADE:** Alta\n**SPRINT:** 1\n**STORY POINTS:** 3\n\n**ARQUIVOS NO CÓDIGO:** src/app/acessibilidade/ (acessibilidade.ts, .html, .css), src/styles.css, src/app/app.html",
+      "labels": [
+        "Prioridade Alta",
+        "Sprint 1"
+      ],
+      "checklist": {
+        "name": "Tarefas de Desenvolvimento — US01",
+        "items": [
+          {
+            "text": "Criar o componente Acessibilidade (acessibilidade.ts, .html e .css)",
+            "checked": true
+          },
+          {
+            "text": "Inserir <app-acessibilidade /> no app.html, fora do router-outlet",
+            "checked": true
+          },
+          {
+            "text": "Criar o signal painelAberto e os métodos alternarPainel() e fecharPainel()",
+            "checked": true
+          },
+          {
+            "text": "Adicionar atributos ARIA (aria-expanded, aria-controls e aria-label dinâmico)",
+            "checked": true
+          },
+          {
+            "text": "Estilizar botão fixo e painel (posição, z-index e largura responsiva)",
+            "checked": true
+          }
+        ]
+      }
+    },
+    "US02": {
+      "title": "US02 — Implementar modos de daltonismo",
+      "desc": "**HISTÓRIA DE USUÁRIO**\nComo usuário com daltonismo ou baixa visão, quero ativar modos de cor alternativos para distinguir os elementos da loja sem depender das cores originais.\n\n**OBJETIVO**\nOferecer os modos \"Alto contraste\" e \"Paleta para daltonismo\", que podem ser usados isoladamente ou combinados.\n\n**CRITÉRIOS DE ACEITAÇÃO**\n- O painel deve exibir as opções \"Alto contraste\" e \"Paleta para daltonismo\".\n- Ao ativar um modo, as cores do site mudam imediatamente, sem recarregar a página.\n- A paleta para daltonismo não deve depender de vermelho/verde (usa azul e laranja).\n- Os dois modos podem ser ativados juntos, com uma paleta própria para a combinação.\n- O estado de cada botão deve ser comunicado por aria-pressed.\n\n**PRIORIDADE:** Alta\n**SPRINT:** 1\n**STORY POINTS:** 5\n\n**ARQUIVOS NO CÓDIGO:** src/app/acessibilidade/ (acessibilidade.ts, .html, .css), src/styles.css, src/app/app.html",
+      "labels": [
+        "Prioridade Alta",
+        "Sprint 1"
+      ],
+      "checklist": {
+        "name": "Tarefas de Desenvolvimento — US02",
+        "items": [
+          {
+            "text": "Definir variáveis CSS globais (--cor-primaria, --cor-titulo, --cor-fundo, --cor-foco...) em :root",
+            "checked": true
+          },
+          {
+            "text": "Criar as classes alto-contraste e paleta-daltonismo via host bindings do componente",
+            "checked": true
+          },
+          {
+            "text": "Sobrescrever as variáveis com body:has(app-acessibilidade.<modo>) no styles.css",
+            "checked": true
+          },
+          {
+            "text": "Definir paleta específica para a combinação alto contraste + daltonismo",
+            "checked": true
+          },
+          {
+            "text": "Criar botões com aria-pressed e texto que alterna (Ativar / Desativar)",
+            "checked": true
+          },
+          {
+            "text": "Validar contraste mínimo de 4.5:1 (WCAG 2.1 AA) em cada paleta",
+            "checked": true
+          }
+        ]
+      }
+    },
+    "US03": {
+      "title": "US03 — Restaurar tema original",
+      "desc": "**HISTÓRIA DE USUÁRIO**\nComo usuário, quero voltar ao visual original do site quando eu não precisar mais dos modos de acessibilidade.\n\n**OBJETIVO**\nGarantir que desativar um modo restaure imediatamente o tema padrão (rosa) da loja.\n\n**CRITÉRIOS DE ACEITAÇÃO**\n- Cada modo deve poder ser desativado no mesmo botão que o ativou.\n- O rótulo do botão deve indicar a ação (ex.: \"Desativar alto contraste\", \"Texto padrão\").\n- Ao desativar todos os modos, o site volta às cores originais definidas em :root.\n- A restauração acontece sem recarregar a página e sem alterações residuais no layout.\n\n**PRIORIDADE:** Alta\n**SPRINT:** 1\n**STORY POINTS:** 2\n\n**ARQUIVOS NO CÓDIGO:** src/app/acessibilidade/ (acessibilidade.ts, .html, .css), src/styles.css, src/app/app.html",
+      "labels": [
+        "Prioridade Alta",
+        "Sprint 1"
+      ],
+      "checklist": {
+        "name": "Tarefas de Desenvolvimento — US03",
+        "items": [
+          {
+            "text": "Implementar rótulos dinâmicos nos botões conforme o estado",
+            "checked": true
+          },
+          {
+            "text": "Garantir que a ausência da classe do modo restaure as variáveis de :root",
+            "checked": true
+          },
+          {
+            "text": "Remover o zoom ao desativar o texto ampliado",
+            "checked": true
+          },
+          {
+            "text": "Testar ativar/desativar em sequência e em combinações de modos",
+            "checked": true
+          }
+        ]
+      }
+    },
+    "US04": {
+      "title": "US04 — Salvar preferência de visualização",
+      "desc": "**HISTÓRIA DE USUÁRIO**\nComo usuário recorrente, quero que o site lembre minhas escolhas de acessibilidade para não precisar configurá-las a cada visita.\n\n**OBJETIVO**\nPersistir no navegador as preferências escolhidas e reaplicá-las automaticamente ao abrir qualquer página.\n\n**CRITÉRIOS DE ACEITAÇÃO**\n- As preferências devem ser gravadas ao alternar cada modo.\n- Ao recarregar a página ou voltar ao site, as preferências são reaplicadas.\n- Se o navegador bloquear o localStorage, o modo continua ativo na sessão, sem erro.\n- A renderização no servidor (SSR) não deve quebrar por falta de localStorage.\n\n**PRIORIDADE:** Alta\n**SPRINT:** 1\n**STORY POINTS:** 3\n\n**ARQUIVOS NO CÓDIGO:** src/app/acessibilidade/acessibilidade.ts",
+      "labels": [
+        "Prioridade Alta",
+        "Sprint 1"
+      ],
+      "checklist": {
+        "name": "Tarefas de Desenvolvimento — US04",
+        "items": [
+          {
+            "text": "Definir chaves no padrão acessibilidade-<preferência> no localStorage",
+            "checked": true
+          },
+          {
+            "text": "Criar lerPreferencia() com verificação de typeof localStorage e try/catch",
+            "checked": true
+          },
+          {
+            "text": "Gravar o valor em alternarPreferencia() dentro de try/catch",
+            "checked": true
+          },
+          {
+            "text": "Testar recarregamento, aba anônima e localStorage bloqueado",
+            "checked": true
+          }
+        ]
+      }
+    },
+    "US05": {
+      "title": "US05 — Adaptar botões, alertas e cores",
+      "desc": "**HISTÓRIA DE USUÁRIO**\nComo usuário que ativou um modo de visualização, quero que botões, mensagens de alerta e demais cores acompanhem o modo escolhido para que nenhum elemento fique ilegível.\n\n**OBJETIVO**\nFazer todos os componentes da loja consumirem as variáveis de cor do tema ativo.\n\n**CRITÉRIOS DE ACEITAÇÃO**\n- Botões (.botao, busca, navegação) devem usar as variáveis de cor do modo ativo.\n- Alertas e avisos (estoque, formulários, role=\"status\") devem permanecer legíveis em todos os modos.\n- O foco visível deve ter cor própria em cada modo.\n- Texto normal deve manter contraste mínimo de 4.5:1.\n- A adaptação deve ser consistente em Home, Produtos, Carrinho, Contato, Cadastro e Login.\n\n**PRIORIDADE:** Alta\n**SPRINT:** 2\n**STORY POINTS:** 5\n\n**ARQUIVOS NO CÓDIGO:** src/styles.css, src/app/app.css, src/app/*/*.css",
+      "labels": [
+        "Prioridade Alta",
+        "Sprint 2"
+      ],
+      "checklist": {
+        "name": "Tarefas de Desenvolvimento — US05",
+        "items": [
+          {
+            "text": "Criar as variáveis --cor-primaria, --cor-destaque, --cor-titulo, --cor-texto-suave, --cor-fundo, --cor-superficie e --cor-foco",
+            "checked": true
+          },
+          {
+            "text": "Aplicar as variáveis no cabeçalho, na navegação e na classe .botao",
+            "checked": true
+          },
+          {
+            "text": "Aplicar as variáveis nos componentes de produtos, carrinho e formulários",
+            "checked": true
+          },
+          {
+            "text": "Definir cor de foco (:focus-visible) específica para cada modo",
+            "checked": true
+          },
+          {
+            "text": "Revisar mensagens de aviso e estoque em todos os modos",
+            "checked": true
+          },
+          {
+            "text": "Auditar contraste das páginas com Lighthouse/axe",
+            "checked": true
+          }
+        ]
+      }
+    },
+    "US06": {
+      "title": "US06 — Permitir navegação por teclado",
+      "desc": "**HISTÓRIA DE USUÁRIO**\nComo usuário que não utiliza mouse, quero navegar e operar o site e o painel de acessibilidade somente com o teclado.\n\n**OBJETIVO**\nGarantir que todas as funcionalidades da loja possam ser acessadas e acionadas por teclado, com foco sempre visível.\n\n**CRITÉRIOS DE ACEITAÇÃO**\n- Deve existir o link \"Pular para o conteúdo\" como primeiro item focável.\n- Todos os controles devem ser alcançáveis por Tab, em ordem lógica.\n- O foco deve ser sempre visível (contorno de 3px).\n- Os botões do painel devem ser acionados com Enter e Espaço.\n- A tecla Esc deve fechar o painel e o modal de detalhes do produto.\n- Os cards de produto devem abrir com Enter e Espaço.\n\n**PRIORIDADE:** Alta\n**SPRINT:** 2\n**STORY POINTS:** 5\n\n**ARQUIVOS NO CÓDIGO:** src/app/app.html, src/styles.css, src/app/produtos/produtos.html",
+      "labels": [
+        "Prioridade Alta",
+        "Sprint 2"
+      ],
+      "checklist": {
+        "name": "Tarefas de Desenvolvimento — US06",
+        "items": [
+          {
+            "text": "Criar o link \"Pular para o conteúdo\" apontando para #conteudo-principal",
+            "checked": true
+          },
+          {
+            "text": "Definir estilo global :focus-visible com cor variável por modo",
+            "checked": true
+          },
+          {
+            "text": "Tratar keydown.escape no painel de acessibilidade e no modal de produto",
+            "checked": true
+          },
+          {
+            "text": "Adicionar role=\"button\", tabindex=\"0\" e keydown.enter/space nos cards de produto",
+            "checked": true
+          },
+          {
+            "text": "Testar o fluxo completo (buscar, adicionar ao carrinho, cadastrar) somente com teclado",
+            "checked": true
+          }
+        ]
+      }
+    },
+    "US07": {
+      "title": "US07 — Garantir funcionamento em todas as páginas e dispositivos",
+      "desc": "**HISTÓRIA DE USUÁRIO**\nComo usuário, quero que os modos de acessibilidade funcionem em qualquer página e em qualquer tamanho de tela.\n\n**OBJETIVO**\nAssegurar que o painel e os modos de visualização sejam consistentes em todas as rotas, dispositivos e navegadores.\n\n**CRITÉRIOS DE ACEITAÇÃO**\n- O botão e o painel devem estar disponíveis em todas as rotas (Início, Produtos, Contato, Carrinho, Cadastro e Login).\n- As preferências devem ser mantidas ao navegar entre páginas.\n- O painel não deve cobrir conteúdo essencial em telas pequenas.\n- O layout deve permanecer íntegro em 320px, 768px e 1280px de largura.\n- O recurso deve funcionar em Chrome, Edge, Firefox e Safari atuais.\n\n**PRIORIDADE:** Média\n**SPRINT:** 2\n**STORY POINTS:** 3\n\n**ARQUIVOS NO CÓDIGO:** src/app/app.html, src/app/app.routes.ts",
+      "labels": [
+        "Prioridade Média",
+        "Sprint 2"
+      ],
+      "checklist": {
+        "name": "Tarefas de Desenvolvimento — US07",
+        "items": [
+          {
+            "text": "Manter <app-acessibilidade /> no shell da aplicação (fora do router-outlet)",
+            "checked": true
+          },
+          {
+            "text": "Testar os modos em todas as 6 rotas",
+            "checked": true
+          },
+          {
+            "text": "Testar responsividade em 320px, 768px e 1280px",
+            "checked": true
+          },
+          {
+            "text": "Testar nos navegadores suportados (atenção ao seletor :has())",
+            "checked": true
+          },
+          {
+            "text": "Corrigir quebras de layout encontradas",
+            "checked": true
+          }
+        ]
+      }
+    },
+    "US08": {
+      "title": "US08 — Ampliar texto e reduzir movimento",
+      "desc": "**HISTÓRIA DE USUÁRIO**\nComo usuário com baixa visão ou sensibilidade a movimento, quero aumentar o tamanho do texto e reduzir animações para navegar com conforto.\n\n**OBJETIVO**\nOferecer os modos \"Aumentar texto\" e \"Reduzir movimento\" no painel de acessibilidade.\n\n**CRITÉRIOS DE ACEITAÇÃO**\n- \"Aumentar texto\" deve ampliar o conteúdo da página (cerca de 15%) sem quebrar o layout.\n- \"Reduzir movimento\" deve desativar animações, transições e rolagem suave.\n- O site deve respeitar também a preferência prefers-reduced-motion do sistema.\n- Ambas as preferências devem ser salvas (US04).\n\n**PRIORIDADE:** Média\n**SPRINT:** 2\n**STORY POINTS:** 3\n\n**ARQUIVOS NO CÓDIGO:** src/styles.css, src/app/acessibilidade/",
+      "labels": [
+        "Prioridade Média",
+        "Sprint 2"
+      ],
+      "checklist": {
+        "name": "Tarefas de Desenvolvimento — US08",
+        "items": [
+          {
+            "text": "Aplicar zoom de 1.15 em app-root quando texto-ampliado estiver ativo",
+            "checked": true
+          },
+          {
+            "text": "Neutralizar animation, transition e scroll-behavior no modo movimento-reduzido",
+            "checked": true
+          },
+          {
+            "text": "Adicionar @media (prefers-reduced-motion: reduce) no styles.css",
+            "checked": true
+          },
+          {
+            "text": "Testar os dois modos isolados e combinados com os modos de cor",
+            "checked": true
+          }
+        ]
+      }
+    },
+    "US09": {
+      "title": "US09 — Restaurar padrão com um clique e respeitar o sistema",
+      "desc": "**HISTÓRIA DE USUÁRIO**\nComo usuário, quero um único botão \"Restaurar padrão\" e que o site respeite as preferências de acessibilidade do meu sistema operacional.\n\n**OBJETIVO**\nSimplificar o retorno ao estado original e aplicar automaticamente preferências já definidas no dispositivo.\n\n**CRITÉRIOS DE ACEITAÇÃO**\n- O painel deve ter o botão \"Restaurar padrão\", que desativa todos os modos de uma vez.\n- Ao restaurar, as preferências salvas no localStorage devem ser removidas.\n- Na primeira visita, o site deve ler prefers-contrast e ativar o alto contraste se solicitado.\n- A restauração deve ser anunciada a leitores de tela (aria-live).\n\n**PRIORIDADE:** Média\n**SPRINT:** 3\n**STORY POINTS:** 3\n\n**ARQUIVOS NO CÓDIGO:** src/app/acessibilidade/acessibilidade.ts, .html",
+      "labels": [
+        "Prioridade Média",
+        "Sprint 3"
+      ],
+      "checklist": {
+        "name": "Tarefas de Desenvolvimento — US09",
+        "items": [
+          {
+            "text": "Criar o método restaurarPadrao() no componente Acessibilidade",
+            "checked": false
+          },
+          {
+            "text": "Remover as chaves acessibilidade-* do localStorage ao restaurar",
+            "checked": false
+          },
+          {
+            "text": "Ler prefers-contrast na primeira visita (matchMedia)",
+            "checked": false
+          },
+          {
+            "text": "Adicionar região aria-live para anunciar a restauração",
+            "checked": false
+          }
+        ]
+      }
+    },
+    "DEV": {
+      "title": "DESENVOLVIMENTO",
+      "desc": "**SPRINT 3 — Refinamento e correção de impedimentos**\nTarefas em andamento para resolver IMP01 e IMP02 e entregar a US09.\n\n**SPRINT:** 3",
+      "labels": [
+        "Sprint 3",
+        "Desenvolvimento"
+      ],
+      "checklist": {
+        "name": "Tarefas de Desenvolvimento — Sprint 3",
+        "items": [
+          {
+            "text": "Trocar cores fixas dos CSS (app, produtos, carrinho, contato, cadastro) por variáveis --cor-* (IMP01)",
+            "checked": false
+          },
+          {
+            "text": "Criar variáveis de sucesso/erro com versões adaptadas à paleta de daltonismo, substituindo #2e7d32 e #c62828 (IMP01)",
+            "checked": false
+          },
+          {
+            "text": "Mover o foco para o painel ao abrir e devolvê-lo ao botão \"Aa\" ao fechar (IMP02)",
+            "checked": false
+          },
+          {
+            "text": "Fechar o painel com Esc a partir de qualquer ponto da página (IMP02)",
+            "checked": false
+          },
+          {
+            "text": "Implementar o botão \"Restaurar padrão\" (US09)",
+            "checked": false
+          },
+          {
+            "text": "Ler prefers-contrast na primeira visita (US09)",
+            "checked": false
+          },
+          {
+            "text": "Remover acessibilidade.js (arquivo compilado duplicado) da pasta src",
+            "checked": false
+          },
+          {
+            "text": "Criar testes unitários do componente Acessibilidade no app.spec.ts",
+            "checked": false
+          }
+        ]
+      }
+    },
+    "TEST": {
+      "title": "TESTES — Validação das funcionalidades de acessibilidade",
+      "desc": "**OBJETIVO**\nValidar todas as funcionalidades de acessibilidade entregues nas Sprints 1 e 2 antes da apresentação.\n\n**FERRAMENTAS:** DevTools (simulação de daltonismo), Lighthouse, axe DevTools, NVDA/VoiceOver.",
+      "labels": [
+        "Teste"
+      ],
+      "checklist": {
+        "name": "Casos de teste",
+        "items": [
+          {
+            "text": "Abrir e fechar o painel (clique no botão, ×, e tecla Esc)",
+            "checked": false
+          },
+          {
+            "text": "Alto contraste aplicado em todas as páginas",
+            "checked": false
+          },
+          {
+            "text": "Paleta para daltonismo validada com simulação de deuteranopia, protanopia e tritanopia",
+            "checked": false
+          },
+          {
+            "text": "Combinação alto contraste + daltonismo",
+            "checked": false
+          },
+          {
+            "text": "Texto ampliado e movimento reduzido sem quebrar o layout (320px, 768px e 1280px)",
+            "checked": false
+          },
+          {
+            "text": "Persistência após recarregar a página e com localStorage bloqueado",
+            "checked": false
+          },
+          {
+            "text": "Navegação completa somente com teclado (Tab, Shift+Tab, Enter, Espaço, Esc)",
+            "checked": false
+          },
+          {
+            "text": "Leitor de tela anuncia aria-pressed e aria-expanded; contraste auditado com Lighthouse/axe",
+            "checked": false
+          }
+        ]
+      }
+    },
+    "IMP01": {
+      "title": "IMP01 — Cores fixas nos componentes não acompanhavam os modos de acessibilidade",
+      "desc": "**PROBLEMA**\nAo ativar alto contraste ou a paleta para daltonismo, parte da interface (fundos de cards, bordas, mensagens de sucesso e erro) continuava com as cores originais.\n\n**CAUSA**\nMais de 20 ocorrências de cores hexadecimais fixas (#fff, #f8edf1, #2e7d32, #c62828...) nos CSS dos componentes, que não usam as variáveis --cor-*.\n\n**IMPACTO**\nElementos com contraste insuficiente e verde/vermelho no modo daltonismo.\n\n**SOLUÇÃO**\nSubstituir as cores fixas por variáveis CSS (ver card DESENVOLVIMENTO).\n\n**STATUS:** Em resolução",
+      "labels": [
+        "Impedimento"
+      ],
+      "checklist": null
+    },
+    "IMP02": {
+      "title": "IMP02 — Painel de acessibilidade não gerencia o foco do teclado",
+      "desc": "**PROBLEMA**\nA tecla Esc só fecha o painel quando o foco já está dentro dele, e o foco não vai para o painel ao abrir nem volta ao botão ao fechar.\n\n**CAUSA**\nO evento keydown.escape está no elemento <aside> e não há controle de foco no componente.\n\n**IMPACTO**\nUsuários de teclado e leitor de tela perdem a posição na página.\n\n**SOLUÇÃO**\nMover o foco ao abrir, devolvê-lo ao botão ao fechar e ouvir Esc no documento (ver card DESENVOLVIMENTO).\n\n**STATUS:** Em resolução",
+      "labels": [
+        "Impedimento"
+      ],
+      "checklist": null
+    }
+  }
+}

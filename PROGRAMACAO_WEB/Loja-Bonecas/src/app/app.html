@@ -1,3 +1,4 @@
+<a class="pular-conteudo" href="#conteudo-principal">Pular para o conteúdo</a>
 <header class="cabecalho">
   <div class="cabecalho-superior">
     <a routerLink="/" class="marca">
@@ -29,7 +30,9 @@
   </div>
 </header>
 
-<main>
+<app-acessibilidade />
+
+<main id="conteudo-principal" tabindex="-1">
   <router-outlet />
 </main>
 

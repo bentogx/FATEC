@@ -1,0 +1,71 @@
+<button type="button" class="botao-acessibilidade" [attr.aria-expanded]="painelAberto()"
+  aria-controls="painel-acessibilidade" [attr.aria-label]="painelAberto() ? 'Fechar opções de acessibilidade' : 'Abrir opções de acessibilidade'"
+  (click)="alternarPainel()">
+  <span aria-hidden="true">{{ painelAberto() ? '×' : 'Aa' }}</span>
+</button>
+
+<aside id="painel-acessibilidade" class="painel-acessibilidade" aria-labelledby="titulo-acessibilidade"
+  [hidden]="!painelAberto()" (keydown.escape)="fecharPainel()">
+    <div class="cabecalho-painel-acessibilidade">
+      <h2 id="titulo-acessibilidade">Acessibilidade visual</h2>
+      <button type="button" class="fechar-acessibilidade" aria-label="Fechar opções de acessibilidade"
+        (click)="fecharPainel()">×</button>
+    </div>
+    <button type="button" class="controle-acessibilidade controle-reset-principal" (click)="voltarAoPadrao()">
+      Voltar ao padrão
+    </button>
+    <button type="button" class="controle-acessibilidade" [attr.aria-pressed]="apoioDislexia()"
+      (click)="alternarPreferencia('apoio-dislexia')">
+      {{ apoioDislexia() ? 'Desativar apoio à leitura (dislexia)' : 'Apoio à leitura (dislexia)' }}
+    </button>
+    <button type="button" class="controle-acessibilidade controle-paleta" [attr.aria-expanded]="lequeDaltonismoAberto()"
+      aria-controls="opcoes-daltonismo" (click)="alternarLequeDaltonismo()">
+      <span>Paletas e ajustes de leitura</span><span class="seta-paleta" aria-hidden="true">{{ lequeDaltonismoAberto() ? '⌃' : '⌄' }}</span>
+    </button>
+    <div id="opcoes-daltonismo" class="opcoes-daltonismo" [hidden]="!lequeDaltonismoAberto()" aria-label="Paletas de cor e ajustes de leitura">
+      <h3 class="titulo-leque">Paletas para daltonismo</h3>
+      @for (tipo of tiposDaltonismo; track tipo.id) {
+        <button type="button" class="opcao-daltonismo" [class.ativa]="tipoDaltonismo() === tipo.id"
+          [attr.aria-pressed]="tipoDaltonismo() === tipo.id" (click)="selecionarDaltonismo(tipo.id)">
+          <span><strong>{{ tipo.nome }}</strong><small>{{ tipo.descricao }}</small></span>
+          <span class="amostras-paleta" aria-hidden="true">@for (cor of tipo.amostras; track cor) { <i [style.backgroundColor]="cor"></i> }</span>
+        </button>
+      }
+      <h3 class="titulo-leque titulo-leitura">Ajustes para dislexia</h3>
+      <label class="ajuste-leitura">Fonte sem serifa
+        <select [value]="fonteLeitura()" (change)="salvarOpcao('fonte-leitura', $any($event.target).value)">
+          <option value="arial">Arial</option><option value="verdana">Verdana</option>
+          <option value="calibri">Calibri</option><option value="opendyslexic">OpenDyslexic (se instalada)</option>
+        </select>
+      </label>
+      <label class="ajuste-leitura">Tamanho do texto
+        <select [value]="tamanhoLeitura()" (change)="salvarOpcao('tamanho-leitura', $any($event.target).value)">
+          <option value="12">12 pt</option><option value="14">14 pt</option>
+        </select>
+      </label>
+      <label class="ajuste-leitura">Espaçamento entre linhas
+        <select [value]="espacamentoLeitura()" (change)="salvarOpcao('espacamento-leitura', $any($event.target).value)">
+          <option value="1.5">1,5</option><option value="2">2,0</option>
+        </select>
+      </label>
+      <label class="ajuste-leitura">Fundo suave
+        <select [value]="fundoLeitura()" (change)="salvarOpcao('fundo-leitura', $any($event.target).value)">
+          <option value="creme">Creme</option><option value="cinza">Cinza claro</option><option value="rosa">Rosa suave</option>
+        </select>
+      </label>
+      <p class="nota-leitura">O modo também alinha o texto à esquerda e dá mais espaço entre parágrafos.</p>
+      <button type="button" class="controle-acessibilidade controle-regua" [attr.aria-pressed]="reguaLeitura()"
+        (click)="alternarPreferencia('regua-leitura')">
+        {{ reguaLeitura() ? 'Desativar régua de leitura' : 'Ativar régua de leitura' }}
+      </button>
+    </div>
+    <fieldset class="grupo-tamanho-texto">
+      <legend>Tamanho do texto</legend>
+      <div class="opcoes-tamanho-texto">
+        <button type="button" [attr.aria-pressed]="nivelTexto() === 'normal'" (click)="definirNivelTexto('normal')">Normal</button>
+        <button type="button" [attr.aria-pressed]="nivelTexto() === 'grande'" (click)="definirNivelTexto('grande')">Grande</button>
+        <button type="button" [attr.aria-pressed]="nivelTexto() === 'super-grande'" (click)="definirNivelTexto('super-grande')">Super grande</button>
+      </div>
+    </fieldset>
+</aside>
+<div class="regua-leitura" [hidden]="!reguaLeitura()" [style.top.px]="posicaoRegua()" aria-hidden="true"></div>

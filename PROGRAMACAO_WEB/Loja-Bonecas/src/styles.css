@@ -3,12 +3,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
 :root {
-  --cor-primaria: #f5a7bf;
-  --cor-destaque: #f874a0;
-  --cor-titulo: #944d6e;
-  --cor-texto-suave: #575657;
+  --cor-primaria: #873653;
+  --cor-destaque: #873653;
+  --cor-titulo: #71304a;
+  --cor-texto-suave: #4e4348;
   --cor-fundo: #fff5f8;
   --cor-superficie: #ffffff;
+  --cor-foco: #174ea6;
 }
 
 * {
@@ -37,6 +38,11 @@ a {
   color: inherit;
 }
 
+:focus-visible {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 3px;
+}
+
 .botao {
   display: inline-block;
   background: var(--cor-primaria);
@@ -57,6 +63,93 @@ a {
 }
 
 .botao:disabled {
-  opacity: 0.6;
+  opacity: 0.75;
   cursor: not-allowed;
+}
+
+body:has(app-acessibilidade.apoio-dislexia) {
+  --cor-primaria: #665535;
+  --cor-destaque: #5b4b2d;
+  --cor-titulo: #382f22;
+  --cor-texto-suave: #3b342b;
+  --cor-fundo: #f6f0df;
+  --cor-superficie: #fbf7ec;
+  --cor-foco: #5a3b16;
+}
+
+body:has(app-acessibilidade.deuteranomalia) {
+  --cor-primaria: #005a9c;
+  --cor-destaque: #005a9c;
+  --cor-titulo: #123b5d;
+  --cor-texto-suave: #303b43;
+  --cor-fundo: #f5f9fc;
+  --cor-superficie: #fff;
+  --cor-foco: #d55e00;
+}
+
+body:has(app-acessibilidade.apoio-dislexia.deuteranomalia) {
+  --cor-primaria: #003b66;
+  --cor-destaque: #003b66;
+  --cor-titulo: #002b4d;
+  --cor-texto-suave: #171d21;
+  --cor-fundo: #fff;
+  --cor-superficie: #fff;
+  --cor-foco: #a54100;
+}
+
+body:has(app-acessibilidade.protanopia), body:has(app-acessibilidade.protanomalia), body:has(app-acessibilidade.deuteranopia) {
+  --cor-primaria: #1f5f8b; --cor-destaque: #1f5f8b; --cor-titulo: #153a5b;
+  --cor-texto-suave: #354650; --cor-fundo: #f2f7fb; --cor-superficie: #fff; --cor-foco: #c26000;
+}
+body:has(app-acessibilidade.tritanopia), body:has(app-acessibilidade.tritanomalia) {
+  --cor-primaria: #754686; --cor-destaque: #754686; --cor-titulo: #46295a;
+  --cor-texto-suave: #4c4051; --cor-fundo: #faf5fa; --cor-superficie: #fff; --cor-foco: #ad4828;
+}
+body:has(app-acessibilidade.acromatopsia) {
+  --cor-primaria: #333; --cor-destaque: #222; --cor-titulo: #111;
+  --cor-texto-suave: #333; --cor-fundo: #f1f1f1; --cor-superficie: #fff; --cor-foco: #555;
+}
+
+body:has(app-acessibilidade.apoio-dislexia) {
+  --cor-fundo: #f6f0df;
+  --cor-superficie: #fbf7ec;
+}
+body:has(app-acessibilidade.apoio-dislexia) p,
+body:has(app-acessibilidade.apoio-dislexia) li {
+  max-width: 70ch;
+  margin-bottom: 1em;
+  font-size: 14pt;
+  line-height: 1.5;
+  text-align: left;
+}
+body:has(app-acessibilidade.apoio-dislexia) strong {
+  font-weight: 800;
+  background: linear-gradient(transparent 65%, rgb(230 177 61 / 28%) 65%);
+}
+body:has(app-acessibilidade.apoio-dislexia.tamanho-12) p,
+body:has(app-acessibilidade.apoio-dislexia.tamanho-12) li { font-size: 12pt; }
+body:has(app-acessibilidade.apoio-dislexia.espacamento-2) p,
+body:has(app-acessibilidade.apoio-dislexia.espacamento-2) li { line-height: 2; }
+body:has(app-acessibilidade.apoio-dislexia.fonte-arial) app-root { font-family: Arial, sans-serif; }
+body:has(app-acessibilidade.apoio-dislexia.fonte-verdana) app-root { font-family: Verdana, sans-serif; }
+body:has(app-acessibilidade.apoio-dislexia.fonte-calibri) app-root { font-family: Calibri, Arial, sans-serif; }
+body:has(app-acessibilidade.apoio-dislexia.fonte-opendyslexic) app-root { font-family: OpenDyslexic, Verdana, sans-serif; }
+body:has(app-acessibilidade.apoio-dislexia.fundo-cinza) { --cor-fundo: #f0f1f2; --cor-superficie: #fafafa; }
+body:has(app-acessibilidade.apoio-dislexia.fundo-rosa) { --cor-fundo: #f8eeee; --cor-superficie: #fff8f7; }
+
+body:has(app-acessibilidade.texto-grande) app-root {
+  zoom: 1.15;
+}
+
+body:has(app-acessibilidade.texto-super-grande) app-root {
+  zoom: 1.3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
