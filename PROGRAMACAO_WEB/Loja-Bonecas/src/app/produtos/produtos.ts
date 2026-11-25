@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, afterNextRender, computed, inject, signal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { CarrinhoService } from '../carrinho/carrinho.service';
 import { FotoProduto, Produto } from '../produto.model';
@@ -20,75 +20,30 @@ export class Produtos {
   protected readonly produtoDetalhado = signal<Produto | null>(null);
   protected readonly avisoEstoqueId = signal<number | null>(null);
 
-  protected readonly produtos: Produto[] = [
-    {
-      id: 1,
-      nome: 'Boneca Barbie Sweetie',
-      descricao: 'Boneca Completa, com todos os acessorios, nao tem detalhes.', 
-      preco: 189.9,
-      estoque: 2,
-      imagens: [
-        { src: '/produtos/Barbie-Sweetie.jpeg' },
-        { src: '/produtos/Ref-Barbie-Sweetie.jpg', referencia: true },
-      ],
-    },
-    {
-      id: 2,
-      nome: 'Boneco Ken AA Happy Family',
-      descricao: 'Boneco Ken Allan Happy Family AA (Afro-Americana). Somente o boneco, nao contem acessorios. (Raro) ',
-      preco: 130.0,
-      estoque: 1,
-      imagens: [
-        { src: '/produtos/Boneco-Ken.jpeg'},
-        { src: '/produtos/Ref-Boneco-Ken.jpeg', referencia: true },
-      ],
-    },
-    {
-      id: 3,
-      nome: 'Barbie Grace AA S.I.S',
-      descricao: 'Barbie So In Style AA, somente boneca. Contem um detalhe no pescoço.',
-      preco: 64.5,
-      estoque: 1,
-      imagens: [
-        { src: '/produtos/Barbie-Magia.jpeg' },
-        { src: '/produtos/Detalhe-BarbieMagia.jpeg'},
-        { src: '/produtos/Ref-Barbie-Magia.jpeg', referencia: true },
-      ],
-    },
-    {
-      id: 4,
-      nome: 'Monster High Cleo Picture Day',
-      descricao: 'Monster High CLeo Picture Day. Boneca vai como nas fotos. Esta faltando uma maozinha.',
-      preco: 90.0,
-      estoque: 1,
-      imagens: [
-        { src: '/produtos/CleoPic.jpeg' },
-        { src: '/produtos/Ref-CleoPic.webp', referencia: true },
-      ],
-    },
-    {
-      id: 5,
-      nome: 'Monster High Frankie 13 Wishes',
-      descricao: 'Monster High Frankie 13 Wishes. Boneca vai como nas fotos. Não tem nenhum detalhe.',
-      preco: 110.0,
-      estoque: 1,
-      imagens: [
-        { src: '/produtos/Frankie-wish.jpeg' },
-        { src: '/produtos/Ref-Frankie.jpg', referencia: true },
-      ],
-    },
+  protected readonly produtos = signal<Produto[]>([]);
+  protected readonly carregandoProdutos = signal(true);
+  protected readonly erroProdutos = signal(false);
 
+  constructor() {
+    afterNextRender(() => { void this.carregarProdutos(); });
+  }
 
-
-
-
-
-  ];
+  private async carregarProdutos(): Promise<void> {
+    try {
+      const resposta = await fetch('http://localhost:8081/api/produtos');
+      if (!resposta.ok) throw new Error('Não foi possível carregar os produtos.');
+      this.produtos.set(await resposta.json() as Produto[]);
+    } catch {
+      this.erroProdutos.set(true);
+    } finally {
+      this.carregandoProdutos.set(false);
+    }
+  }
 
   protected readonly produtosFiltrados = computed(() => {
     const termo = this.pesquisa.termo().trim().toLocaleLowerCase('pt-BR');
-    if (!termo) return this.produtos;
-    return this.produtos.filter((produto) =>
+    if (!termo) return this.produtos();
+    return this.produtos().filter((produto) =>
       `${produto.nome} ${produto.descricao}`.toLocaleLowerCase('pt-BR').includes(termo),
     );
   });

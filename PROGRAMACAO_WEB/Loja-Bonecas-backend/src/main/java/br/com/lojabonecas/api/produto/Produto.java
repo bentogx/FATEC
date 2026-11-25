@@ -4,6 +4,7 @@ import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -25,6 +26,9 @@ public class Produto {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(unique = true, length = 80)
+    private String codigo;
+
     @NotBlank @Size(max = 120)
     @Column(nullable = false, length = 120)
     private String nome;
@@ -39,12 +43,14 @@ public class Produto {
     @NotNull @Min(0) @Column(nullable = false)
     private Integer estoque;
 
-    @Valid @ElementCollection
-    @CollectionTable(name = "produto_imagens", joinColumns = @JoinColumn(name = "produto_id"))
+    @Valid @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "produtos_imagens", joinColumns = @JoinColumn(name = "produto_id"))
     private List<FotoProduto> imagens = new ArrayList<>();
 
     public Produto() {}
     public Long getId() { return id; }
+    public String getCodigo() { return codigo; }
+    public void setCodigo(String codigo) { this.codigo = codigo; }
     public String getNome() { return nome; }
     public void setNome(String nome) { this.nome = nome; }
     public String getDescricao() { return descricao; }

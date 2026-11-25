@@ -54,6 +54,8 @@
   font-weight: 600;
 }
 
+.erro-formulario { margin-top: 1rem; color: #a31525; font-weight: 600; }
+
 .info-contato {
   flex: 1 1 14rem;
   background: var(--cor-superficie);

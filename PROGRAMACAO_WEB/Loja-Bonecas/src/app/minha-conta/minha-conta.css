@@ -1,0 +1,8 @@
+.cabecalho-pagina { text-align: center; padding: 2rem 1.5rem 1rem; }
+.cabecalho-pagina h2 { color: var(--cor-titulo); margin-bottom: .4rem; }
+.cabecalho-pagina p { color: var(--cor-texto-suave); }
+.cartao-conta { max-width: 38rem; margin: 0 auto 3rem; padding: 1.75rem; background: var(--cor-superficie); border-radius: 1rem; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+.dados-conta { margin: 0; display: grid; gap: 1rem; }
+.dados-conta div { padding-bottom: .8rem; border-bottom: 1px solid #f0dbe3; }
+.dados-conta dt { color: var(--cor-texto-suave); font-size: .85rem; margin-bottom: .25rem; }
+.dados-conta dd { margin: 0; color: var(--cor-titulo); font-weight: 600; overflow-wrap: anywhere; }

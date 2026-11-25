@@ -11,9 +11,8 @@
     <label for="senha-login">Senha</label>
     <input id="senha-login" name="senha" type="password" autocomplete="current-password" [(ngModel)]="senha" required />
 
-    <button type="submit" class="botao" [disabled]="form.invalid">Entrar</button>
-    @if (enviado()) {
-      <p class="aviso-formulario" role="status">A tela está pronta, mas a autenticação ainda precisa ser conectada ao sistema da loja.</p>
-    }
+    <button type="submit" class="botao" [disabled]="form.invalid || carregando()">{{ carregando() ? 'Entrando...' : 'Entrar' }}</button>
+    @if (erro()) { <p class="aviso-formulario" role="alert">{{ erro() }}</p> }
+    @if (enviado()) { <p class="aviso-formulario" role="status">Login realizado!</p> }
   </form>
 </section>

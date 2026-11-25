@@ -1,0 +1,20 @@
+<section class="cabecalho-pagina">
+  <h2>Minha conta</h2>
+  <p>Seus dados cadastrados na Matharazzo Dolls.</p>
+</section>
+
+<section class="cartao-conta">
+  @if (auth.sessaoCarregando()) {
+    <p role="status">Carregando os dados da conta...</p>
+  } @else if (auth.cliente(); as cliente) {
+    <dl class="dados-conta">
+      <div><dt>Nome completo</dt><dd>{{ cliente.nome }}</dd></div>
+      <div><dt>E-mail</dt><dd>{{ cliente.email }}</dd></div>
+      <div><dt>CPF</dt><dd>{{ formatarCpf(cliente.cpf) }}</dd></div>
+      <div><dt>Data de nascimento</dt><dd>{{ cliente.dataNascimento | date: 'dd/MM/yyyy':'UTC' }}</dd></div>
+    </dl>
+  } @else {
+    <p>Você precisa entrar na conta para consultar os dados.</p>
+    <a class="botao" routerLink="/login">Fazer login</a>
+  }
+</section>

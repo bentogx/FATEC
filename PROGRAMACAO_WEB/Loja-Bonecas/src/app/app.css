@@ -126,6 +126,18 @@
   border-bottom-color: #fff;
 }
 
+.saudacao-cliente { color: #fff; font-family: Georgia, 'Times New Roman', serif; font-weight: 600; }
+.botao-sair {
+  color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.7); border-radius: .4rem;
+  padding: .35rem .65rem; font: inherit; cursor: pointer;
+}
+.botao-sair:hover { background: rgba(255,255,255,.15); }
+.botao-conta {
+  color: #fff; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.7); border-radius: .4rem;
+  padding: .35rem .65rem; font: inherit; cursor: pointer;
+}
+.botao-conta:hover { background: rgba(255,255,255,.25); }
+
 .link-carrinho {
   display: inline-flex;
   align-items: center;

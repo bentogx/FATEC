@@ -1,8 +1,129 @@
+<!--
+CATÁLOGO EDITÁVEL: inclua ou altere os produtos nesta lista JSON.
+Para adicionar, copie um objeto inteiro e use no codigo o próximo número sequencial.
+As imagens devem estar em public/produtos e usar caminhos como /produtos/nome-da-foto.jpg.
+O estoque é inicial: depois que a loja abre, o banco controla as unidades vendidas.
+CATALOGO_PRODUTOS_INICIO
+[
+  {
+    "codigo": 1,
+    "nome": "Boneca Barbie Sweetie",
+    "descricao": "Boneca Completa, com todos os acessorios, nao tem detalhes.",
+    "preco": 189.90,
+    "estoque": 2,
+    "imagens": [
+      { "src": "/produtos/Barbie-Sweetie.jpeg", "referencia": false },
+      { "src": "/produtos/Ref-Barbie-Sweetie.jpg", "referencia": true }
+    ]
+  },
+  {
+    "codigo": 2,
+    "nome": "Boneco Ken AA Happy Family",
+    "descricao": "Boneco Ken Allan Happy Family AA (Afro-Americana). Somente o boneco, nao contem acessorios. (Raro)",
+    "preco": 130.00,
+    "estoque": 1,
+    "imagens": [
+      { "src": "/produtos/Boneco-Ken.jpeg", "referencia": false },
+      { "src": "/produtos/Ref-Boneco-Ken.jpeg", "referencia": true }
+    ]
+  },
+  {
+    "codigo": 3,
+    "nome": "Barbie Grace AA S.I.S",
+    "descricao": "Barbie So In Style AA, somente boneca. Contem um detalhe no pescoço.",
+    "preco": 64.50,
+    "estoque": 1,
+    "imagens": [
+      { "src": "/produtos/Barbie-Magia.jpeg", "referencia": false },
+      { "src": "/produtos/Detalhe-BarbieMagia.jpeg", "referencia": false },
+      { "src": "/produtos/Ref-Barbie-Magia.jpeg", "referencia": true }
+    ]
+  },
+  {
+    "codigo": 4,
+    "nome": "Monster High Cleo Picture Day",
+    "descricao": "Monster High Cleo Picture Day. Boneca vai como nas fotos. Esta faltando uma maozinha.",
+    "preco": 90.00,
+    "estoque": 1,
+    "imagens": [
+      { "src": "/produtos/CleoPic.jpeg", "referencia": false },
+      { "src": "/produtos/Ref-CleoPic.webp", "referencia": true }
+    ]
+  },
+  {
+    "codigo": 5,
+    "nome": "Monster High Frankie 13 Wishes",
+    "descricao": "Monster High Frankie 13 Wishes. Boneca vai como nas fotos. Não tem nenhum detalhe.",
+    "preco": 110.00,
+    "estoque": 1,
+    "imagens": [
+      { "src": "/produtos/Frankie-wish.jpeg", "referencia": false },
+      { "src": "/produtos/Ref-Frankie.jpg", "referencia": true }
+    ]
+  },
+  {
+    "codigo": 6,
+    "nome": "Boneca Midge",
+    "descricao": "Boneca Midge com vestido rosa, conforme fotos.",
+    "preco": 120.00,
+    "estoque": 1,
+    "imagens": [
+      { "src": "/produtos/Midge.jpg", "referencia": false }
+    ]
+  },
+  {
+    "codigo": 7,
+    "nome": "Sapatinhos da Odette",
+    "descricao": "Par de sapatinhos rosa para boneca, conforme fotos.",
+    "preco": 45.00,
+    "estoque": 1,
+    "imagens": [
+      { "src": "/produtos/sapOdette.jpeg", "referencia": false },
+      { "src": "/produtos/sapOdette2.jpeg", "referencia": false }
+    ]
+  },
+  {
+    "codigo": 8,
+    "nome": "Blusa Rosa",
+    "descricao": "Blusa rosa para boneca, conforme fotos.",
+    "preco": 30.00,
+    "estoque": 1,
+    "imagens": [
+      { "src": "/produtos/BlusaFada.jpeg", "referencia": false },
+      { "src": "/produtos/BlusaFada2.jpeg", "referencia": false }
+    ]
+  },
+  {
+    "codigo": 9,
+    "nome": "Barbie Diário",
+    "descricao": "Boneca Barbie Diário com acessórios, conforme fotos.",
+    "preco": 690.00,
+    "estoque": 1,
+    "imagens": [
+      { "src": "/produtos/Diario-Barbie.jpeg", "referencia": false },
+      { "src": "/produtos/Diario-Barbie2.jpeg", "referencia": false },
+      { "src": "/produtos/Diario-Barbie3.jpeg", "referencia": false },
+      { "src": "/produtos/Diario-Barbie4.jpeg", "referencia": false }
+    ]
+  }
+]
+CATALOGO_PRODUTOS_FIM
+-->
+
 <section class="cabecalho-pagina">
   <h2>Nossos Produtos</h2>
   <p>Confira as nossas bonecas disponíveis.</p>
 </section>
 
+@if (carregandoProdutos()) {
+  <p class="sem-resultados" role="status">Carregando produtos...</p>
+} @else if (erroProdutos()) {
+  <p class="sem-resultados" role="alert">Não foi possível carregar os produtos. Verifique se a API está aberta.</p>
+} @else if (produtos().length === 0) {
+  <p class="sem-resultados">Ainda não há produtos cadastrados.</p>
+} @else if (produtosFiltrados().length === 0) {
+  <p class="sem-resultados">Nenhum produto corresponde à sua busca.</p>
+} @else {
 <section class="grade-produtos">
   @for (produto of produtosFiltrados(); track produto.id) {
     <article class="card-produto">
@@ -36,10 +157,8 @@
       }
     </article>
   }
-  @empty {
-    <p class="sem-resultados">Não encontramos produtos para essa busca.</p>
-  }
 </section>
+}
 
 @if (produtoDetalhado(); as produto) {
   <div class="fundo-modal" (click)="fecharDetalhes()" (keydown.escape)="fecharDetalhes()" tabindex="-1">

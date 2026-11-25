@@ -1,0 +1,71 @@
+<section class="cabecalho-pagina">
+  <h2>Entrega</h2>
+  <p>Informe o CEP para localizar o endereço e calcular uma estimativa de frete.</p>
+</section>
+
+@if (pedido(); as pedidoFeito) {
+  <section class="entrega-sucesso" role="status">
+    <h2>Pedido registrado 💗</h2>
+    <p>Pedido #{{ pedidoFeito.id }} para {{ endereco()?.logradouro }} {{ numero }}, {{ endereco()?.cidade }} - {{ endereco()?.uf }}.</p>
+    <p>Produtos: {{ pedidoFeito.subtotal | currency: 'BRL' }} · Frete: {{ pedidoFeito.frete | currency: 'BRL' }}</p>
+    <p class="total-entrega">Total: {{ pedidoFeito.total | currency: 'BRL' }}</p>
+    <a class="botao" routerLink="/produtos">Continuar comprando</a>
+  </section>
+} @else if (carrinho.itens().length === 0) {
+  <section class="entrega-sucesso">
+    <p>Seu carrinho está vazio.</p>
+    <a class="botao" routerLink="/produtos">Ver produtos</a>
+  </section>
+} @else {
+  <section class="entrega-layout">
+    <form class="formulario-entrega" (ngSubmit)="finalizarPedido()" #form="ngForm">
+      <h3>2 · Entrega</h3>
+      <p>Preencha o CEP para buscar os dados do endereço.</p>
+
+      <label for="cep-entrega">CEP</label>
+      <div class="busca-cep">
+        <input id="cep-entrega" name="cep" type="text" inputmode="numeric" autocomplete="postal-code"
+          placeholder="00000-000" maxlength="9" [(ngModel)]="cep" required />
+        <button type="button" class="botao" (click)="buscarCep()" [disabled]="consultandoCep()">
+          {{ consultandoCep() ? 'Buscando...' : 'Buscar CEP' }}
+        </button>
+      </div>
+
+      @if (endereco(); as local) {
+        <div class="endereco-encontrado" aria-live="polite">
+          <p><strong>Logradouro:</strong> {{ local.logradouro || 'Não informado para este CEP' }}</p>
+          <p><strong>Bairro:</strong> {{ local.bairro || 'Não informado para este CEP' }}</p>
+          <p><strong>Cidade/UF:</strong> {{ local.cidade }} - {{ local.uf }}</p>
+        </div>
+
+        <label for="numero-entrega">Número</label>
+        <input id="numero-entrega" name="numero" type="text" autocomplete="address-line2" maxlength="20"
+          [(ngModel)]="numero" required />
+
+        <label for="complemento-entrega">Complemento (opcional)</label>
+        <input id="complemento-entrega" name="complemento" type="text" autocomplete="address-line3" maxlength="120"
+          [(ngModel)]="complemento" />
+      }
+
+      @if (erro()) { <p class="erro-entrega" role="alert">{{ erro() }}</p> }
+      <button type="submit" class="botao" [disabled]="form.invalid || !frete() || finalizando()">
+        {{ finalizando() ? 'Registrando pedido...' : 'Confirmar pedido' }}
+      </button>
+      <a class="voltar-carrinho" routerLink="/carrinho">Voltar ao carrinho</a>
+    </form>
+
+    <aside class="resumo-entrega">
+      <h3>Resumo do pedido</h3>
+      @for (item of carrinho.itens(); track item.produto.id) {
+        <p class="linha-entrega"><span>{{ item.quantidade }} × {{ item.produto.nome }}</span><span>{{ item.produto.preco * item.quantidade | currency: 'BRL' }}</span></p>
+      }
+      <p class="linha-entrega"><span>Produtos</span><span>{{ carrinho.total() | currency: 'BRL' }}</span></p>
+      <p class="linha-entrega"><span>Frete estimado</span><span>{{ frete()?.valor ?? 0 | currency: 'BRL' }}</span></p>
+      @if (frete(); as cotacao) {
+        <small>Estimativa para a região {{ cotacao.regiao }} ({{ cotacao.uf }}).</small>
+      }
+      <p class="total-entrega"><span>Total estimado</span><span>{{ carrinho.total() + (frete()?.valor ?? 0) | currency: 'BRL' }}</span></p>
+      <small>O frete exibido é uma estimativa fixa por região, sem cotação de transportadora.</small>
+    </aside>
+  </section>
+}

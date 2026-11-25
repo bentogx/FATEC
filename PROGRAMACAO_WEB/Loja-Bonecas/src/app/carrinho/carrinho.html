@@ -3,12 +3,7 @@
   <p>Confira seus itens antes de finalizar a compra.</p>
 </section>
 
-@if (compraFinalizada()) {
-  <section class="estado-vazio">
-    <p class="sucesso">Compra finalizada com sucesso! Obrigada por escolher a Matharazzo Dolls 💗</p>
-    <a class="botao" routerLink="/produtos" (click)="compraFinalizada.set(false)">Continuar comprando</a>
-  </section>
-} @else if (carrinho.itens().length === 0) {
+@if (carrinho.itens().length === 0) {
   <section class="estado-vazio">
     <p>Seu carrinho está vazio.</p>
     <a class="botao" routerLink="/produtos">Ver produtos</a>
@@ -56,7 +51,7 @@
         <span>Total</span>
         <span>{{ carrinho.total() | currency: 'BRL' }}</span>
       </p>
-      <button type="button" class="botao" (click)="finalizar()">Finalizar compra</button>
+      <button type="button" class="botao" (click)="continuarEntrega()">Continuar para entrega</button>
       <button type="button" class="limpar" (click)="carrinho.limpar()">Esvaziar carrinho</button>
     </aside>
   </section>

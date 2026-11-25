@@ -1,0 +1,33 @@
+.cabecalho-pagina { text-align: center; padding: 2rem 1.5rem 1rem; }
+.cabecalho-pagina h2 { color: var(--cor-titulo); margin-bottom: .4rem; }
+.cabecalho-pagina p { color: var(--cor-texto-suave); }
+.entrega-layout {
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 1fr); gap: 1.5rem;
+  max-width: 64rem; margin: 0 auto; padding: 1rem 1.5rem 3rem; align-items: start;
+}
+.formulario-entrega, .resumo-entrega, .entrega-sucesso {
+  background: var(--cor-superficie); border-radius: 1rem; padding: 1.5rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,.08);
+}
+.formulario-entrega { display: flex; flex-direction: column; }
+.formulario-entrega h3, .resumo-entrega h3 { color: var(--cor-titulo); margin: 0 0 .4rem; }
+.formulario-entrega > p { color: var(--cor-texto-suave); margin: 0 0 .75rem; }
+.formulario-entrega label { margin: .8rem 0 .3rem; color: var(--cor-titulo); font-weight: 600; }
+.formulario-entrega input { min-width: 0; padding: .7rem .8rem; border: 1px solid #d9c9cf; border-radius: .5rem; font: inherit; }
+.formulario-entrega input:focus { outline: 2px solid var(--cor-destaque); border-color: transparent; }
+.busca-cep { display: flex; gap: .6rem; }
+.busca-cep input { flex: 1; }
+.busca-cep .botao { white-space: nowrap; }
+.endereco-encontrado { margin-top: 1rem; padding: .75rem 1rem; border-radius: .6rem; background: #fff4f7; color: var(--cor-titulo); }
+.endereco-encontrado p { margin: .2rem 0; }
+.formulario-entrega > .botao { margin-top: 1.2rem; }
+.voltar-carrinho { margin-top: .8rem; color: var(--cor-destaque); text-align: center; }
+.erro-entrega { color: #a31525; margin: .8rem 0 0; }
+.resumo-entrega { display: flex; flex-direction: column; gap: .65rem; }
+.linha-entrega { display: flex; justify-content: space-between; gap: .75rem; margin: 0; color: var(--cor-texto-suave); }
+.linha-entrega span:last-child { white-space: nowrap; }
+.resumo-entrega small { color: var(--cor-texto-suave); }
+.total-entrega { display: flex; justify-content: space-between; gap: .5rem; padding-top: .75rem; border-top: 1px solid #f0dbe3; color: var(--cor-destaque); font-weight: 700; font-size: 1.1rem; }
+.entrega-sucesso { max-width: 42rem; margin: 1rem auto 3rem; text-align: center; color: var(--cor-titulo); }
+.entrega-sucesso .total-entrega { justify-content: center; }
+@media (max-width: 700px) { .entrega-layout { grid-template-columns: 1fr; } }

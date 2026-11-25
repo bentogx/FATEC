@@ -11,6 +11,10 @@
     <label for="email-cadastro">E-mail</label>
     <input id="email-cadastro" name="email" type="email" autocomplete="email" [(ngModel)]="email" required email />
 
+    <label for="cpf-cadastro">CPF</label>
+    <input id="cpf-cadastro" name="cpf" type="text" inputmode="numeric" autocomplete="off"
+      placeholder="000.000.000-00" maxlength="14" [(ngModel)]="cpf" required />
+
     <label for="nascimento-cadastro">Data de nascimento</label>
     <input id="nascimento-cadastro" name="dataNascimento" type="date" autocomplete="bday"
       [max]="dataMaxima" [(ngModel)]="dataNascimento" required />
@@ -19,9 +23,10 @@
     <input id="senha-cadastro" name="senha" type="password" autocomplete="new-password" minlength="8" [(ngModel)]="senha" required />
     <small>Use pelo menos 8 caracteres.</small>
 
-    <button type="submit" class="botao" [disabled]="form.invalid">Criar cadastro</button>
+    <button type="submit" class="botao" [disabled]="form.invalid || carregando()">{{ carregando() ? 'Criando...' : 'Criar cadastro' }}</button>
+    @if (erro()) { <p class="aviso-formulario" role="alert">{{ erro() }}</p> }
     @if (enviado()) {
-      <p class="aviso-formulario" role="status">Cadastro finalizado com sucesso!</p>
+      <p class="aviso-formulario" role="status">Cadastro realizado! Você já entrou na sua conta.</p>
     }
   </form>
 </section>

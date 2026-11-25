@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { AuthService } from '../auth.service';
 
 @Component({
   selector: 'app-cadastro',
@@ -10,6 +11,7 @@ import { FormsModule } from '@angular/forms';
 export class Cadastro {
   protected nome = '';
   protected email = '';
+  protected cpf = '';
   protected dataNascimento = '';
   protected senha = '';
   protected readonly dataMaxima = (() => {
@@ -18,12 +20,16 @@ export class Cadastro {
     return hoje.toISOString().slice(0, 10);
   })();
   protected readonly enviado = signal(false);
+  protected readonly carregando = signal(false);
+  protected readonly erro = signal('');
+  private readonly auth = inject(AuthService);
 
-  protected cadastrar(): void {
-    this.enviado.set(true);
-    this.nome = '';
-    this.email = '';
-    this.dataNascimento = '';
-    this.senha = '';
+  protected async cadastrar(): Promise<void> {
+    this.erro.set(''); this.enviado.set(false); this.carregando.set(true);
+    try {
+      await this.auth.cadastrar({ nome: this.nome, email: this.email, cpf: this.cpf, dataNascimento: this.dataNascimento, senha: this.senha });
+      this.enviado.set(true); this.senha = '';
+    } catch (e) { this.erro.set(e instanceof Error ? e.message : 'Não foi possível criar o cadastro.'); }
+    finally { this.carregando.set(false); }
   }
 }

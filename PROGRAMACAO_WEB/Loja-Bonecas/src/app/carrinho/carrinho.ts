@@ -1,7 +1,8 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { CarrinhoService } from './carrinho.service';
+import { AuthService } from '../auth.service';
 
 @Component({
   selector: 'app-carrinho',
@@ -11,11 +12,11 @@ import { CarrinhoService } from './carrinho.service';
 })
 export class Carrinho {
   protected readonly carrinho = inject(CarrinhoService);
-  protected readonly compraFinalizada = signal(false);
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
 
-  finalizar(): void {
-    // Simulação: aqui você poderia enviar o pedido para uma API/pagamento.
-    this.carrinho.limpar();
-    this.compraFinalizada.set(true);
+  async continuarEntrega(): Promise<void> {
+    if (!this.auth.cliente()) { await this.router.navigate(['/login'], { queryParams: { redirect: '/entrega' } }); return; }
+    await this.router.navigate(['/entrega']);
   }
 }

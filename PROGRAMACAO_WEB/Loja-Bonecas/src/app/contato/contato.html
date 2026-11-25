@@ -14,10 +14,13 @@
     <label for="mensagem">Mensagem</label>
     <textarea id="mensagem" name="mensagem" rows="4" [(ngModel)]="mensagem" required></textarea>
 
-    <button type="submit" class="botao" [disabled]="f.invalid">Enviar mensagem</button>
+    <button type="submit" class="botao" [disabled]="f.invalid || carregando()">{{ carregando() ? 'Enviando...' : 'Enviar mensagem' }}</button>
+
+    @if (erro()) { <p class="erro-formulario" role="alert">{{ erro() }}</p> }
+    @if (carregando()) { <p role="status">Enviando mensagem...</p> }
 
     @if (enviado()) {
-      <p class="confirmacao">Mensagem enviada! Responderemos em breve. 💌</p>
+      <p class="confirmacao">Mensagem registrada! Entraremos em contato. 💌</p>
     }
   </form>
 

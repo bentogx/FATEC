@@ -18,8 +18,14 @@
       <a routerLink="/" routerLinkActive="ativo" [routerLinkActiveOptions]="{ exact: true }">Início</a>
       <a routerLink="/produtos" routerLinkActive="ativo">Produtos</a>
       <a routerLink="/contato" routerLinkActive="ativo">Contato</a>
-      <a routerLink="/login" routerLinkActive="ativo">Login</a>
-      <a routerLink="/cadastro" routerLinkActive="ativo">Cadastro</a>
+      @if (auth.cliente(); as cliente) {
+        <span class="saudacao-cliente">Olá, {{ cliente.nome }}</span>
+        <button class="botao-conta" type="button" (click)="abrirMinhaConta()">Minha conta</button>
+        <button class="botao-sair" type="button" (click)="sair()">Sair</button>
+      } @else {
+        <a routerLink="/login" routerLinkActive="ativo">Login</a>
+        <a routerLink="/cadastro" routerLinkActive="ativo">Cadastro</a>
+      }
       <a routerLink="/carrinho" routerLinkActive="ativo" class="link-carrinho">
         🛒 Carrinho
         @if (carrinho.quantidadeTotal() > 0) {
