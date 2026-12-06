@@ -3,3 +3,18 @@
 .cabecalho-pagina {
   padding-left: 32px;
 }
+
+.link-recuperar-senha {
+  align-self: flex-start;
+  margin-top: 0.75rem;
+  color: #1769c2;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.link-recuperar-senha:focus-visible {
+  outline: 2px solid var(--cor-foco);
+  outline-offset: 3px;
+  border-radius: 2px;
+}

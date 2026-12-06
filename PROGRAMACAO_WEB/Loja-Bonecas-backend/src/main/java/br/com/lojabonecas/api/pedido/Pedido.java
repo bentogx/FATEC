@@ -32,6 +32,13 @@ public class Pedido {
     }
     public void adicionar(ItemPedido item) { itens.add(item); item.setPedido(this); }
     public Long getId() { return id; }
+    public String getCep() { return cep; }
+    public String getLogradouro() { return logradouro; }
+    public String getNumero() { return numero; }
+    public String getComplemento() { return complemento; }
+    public String getBairro() { return bairro; }
+    public String getCidade() { return cidade; }
+    public String getUf() { return uf; }
     public BigDecimal getTotal() { return total; }
     public void setTotal(BigDecimal total) { this.total=total; }
     public BigDecimal getFrete() { return frete; }

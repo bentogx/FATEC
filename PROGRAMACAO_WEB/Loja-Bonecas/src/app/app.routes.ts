@@ -8,6 +8,8 @@ import { Cadastro } from './cadastro/cadastro';
 import { Login } from './login/login';
 import { Entrega } from './entrega/entrega';
 import { MinhaConta } from './minha-conta/minha-conta';
+import { MeusPedidos } from './meus-pedidos/meus-pedidos';
+import { autenticadoGuard } from './autenticado.guard';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -16,6 +18,7 @@ export const routes: Routes = [
   { path: 'carrinho', component: Carrinho },
   { path: 'entrega', component: Entrega },
   { path: 'minha-conta', component: MinhaConta },
+  { path: 'meus-pedidos', component: MeusPedidos, canActivate: [autenticadoGuard] },
   { path: 'cadastro', component: Cadastro },
   { path: 'login', component: Login },
   { path: '**', redirectTo: '' },

@@ -23,15 +23,13 @@ public class CargaInicialProdutos implements CommandLineRunner {
             "CATALOGO_PRODUTOS_INICIO\\s*(.*?)\\s*CATALOGO_PRODUTOS_FIM", Pattern.DOTALL);
 
     private final ProdutoRepository repository;
-    private final ObjectMapper objectMapper;
+    private final ObjectMapper objectMapper = new ObjectMapper();
     private final Path arquivoCatalogo;
 
     public CargaInicialProdutos(
             ProdutoRepository repository,
-            ObjectMapper objectMapper,
             @Value("${catalogo.produtos.html:../Loja-Bonecas/src/app/produtos/produtos.html}") String arquivoCatalogo) {
         this.repository = repository;
-        this.objectMapper = objectMapper;
         this.arquivoCatalogo = Path.of(arquivoCatalogo);
     }
 

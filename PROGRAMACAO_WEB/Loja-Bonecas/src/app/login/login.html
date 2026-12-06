@@ -12,6 +12,7 @@
     <input id="senha-login" name="senha" type="password" autocomplete="current-password" [(ngModel)]="senha" required />
 
     <button type="submit" class="botao" [disabled]="form.invalid || carregando()">{{ carregando() ? 'Entrando...' : 'Entrar' }}</button>
+    <a class="link-recuperar-senha" routerLink="/contato">Esqueceu a senha?</a>
     @if (erro()) { <p class="aviso-formulario" role="alert">{{ erro() }}</p> }
     @if (enviado()) { <p class="aviso-formulario" role="status">Login realizado!</p> }
   </form>

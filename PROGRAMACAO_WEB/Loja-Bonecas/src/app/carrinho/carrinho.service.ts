@@ -2,6 +2,7 @@ import { Injectable, afterNextRender, computed, signal } from '@angular/core';
 import { ItemCarrinho, Produto } from '../produto.model';
 
 const CHAVE_STORAGE = 'cherry-dolls-carrinho';
+const API_PRODUTOS = 'http://localhost:8081/api/produtos';
 
 @Injectable({ providedIn: 'root' })
 export class CarrinhoService {
@@ -75,6 +76,37 @@ export class CarrinhoService {
 
   limpar(): void {
     this.atualizar(() => []);
+  }
+
+  async sincronizarComApi(): Promise<boolean> {
+    this.carregar();
+    if (this._itens().length === 0) return false;
+
+    const resposta = await fetch(API_PRODUTOS);
+    if (!resposta.ok) throw new Error('Não foi possível atualizar os produtos do carrinho.');
+
+    const produtos = await resposta.json() as Produto[];
+    const porId = new Map(produtos.map((produto) => [produto.id, produto]));
+    let ajustouItens = false;
+    const itensAtualizados: ItemCarrinho[] = [];
+
+    for (const item of this._itens()) {
+      const produto = porId.get(item.produto.id);
+      if (!produto) {
+        ajustouItens = true;
+        continue;
+      }
+
+      const quantidade = produto.estoque === undefined
+        ? item.quantidade
+        : Math.min(item.quantidade, produto.estoque);
+      if (quantidade !== item.quantidade) ajustouItens = true;
+      if (quantidade > 0) itensAtualizados.push({ produto, quantidade });
+    }
+
+    this._itens.set(itensAtualizados);
+    this.salvar();
+    return ajustouItens;
   }
 
   private atualizar(fn: (itens: ItemCarrinho[]) => ItemCarrinho[]): void {

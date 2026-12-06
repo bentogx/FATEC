@@ -69,7 +69,7 @@ public class AuthController {
         return ClienteResponse.de(cliente);
     }
 
-    @GetMapping("/me")
+    @GetMapping("/ativo")
     public PerfilResponse atual(HttpServletRequest request) {
         HttpSession session = request.getSession(false);
         if (session == null || !(session.getAttribute("clienteId") instanceof Long id))

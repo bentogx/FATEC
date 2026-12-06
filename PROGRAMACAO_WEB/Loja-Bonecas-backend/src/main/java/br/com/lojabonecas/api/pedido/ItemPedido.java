@@ -16,5 +16,9 @@ public class ItemPedido {
     public ItemPedido(Long produtoId, String nomeProduto, Integer quantidade, BigDecimal precoUnitario) {
         this.produtoId=produtoId; this.nomeProduto=nomeProduto; this.quantidade=quantidade; this.precoUnitario=precoUnitario;
     }
+    public Long getProdutoId() { return produtoId; }
+    public String getNomeProduto() { return nomeProduto; }
+    public Integer getQuantidade() { return quantidade; }
+    public BigDecimal getPrecoUnitario() { return precoUnitario; }
     void setPedido(Pedido pedido) { this.pedido=pedido; }
 }

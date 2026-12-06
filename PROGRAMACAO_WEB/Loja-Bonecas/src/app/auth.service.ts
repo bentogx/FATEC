@@ -12,19 +12,19 @@ export class AuthService {
 
   async cadastrar(dados: { nome: string; email: string; cpf: string; dataNascimento: string; senha: string }): Promise<void> {
     await requisicaoApi('/auth/cadastro', dados);
-    this._cliente.set(await requisicaoApi<ClienteLogado>('/auth/me'));
+    this._cliente.set(await requisicaoApi<ClienteLogado>('/auth/ativo'));
     this.sessaoCarregando.set(false);
   }
   async entrar(email: string, senha: string): Promise<void> {
     await requisicaoApi('/auth/login', { email, senha });
-    this._cliente.set(await requisicaoApi<ClienteLogado>('/auth/me'));
+    this._cliente.set(await requisicaoApi<ClienteLogado>('/auth/ativo'));
     this.sessaoCarregando.set(false);
   }
   async sair(): Promise<void> {
     try { await requisicaoApi('/auth/logout', {}); } finally { this._cliente.set(null); }
   }
   async restaurarSessao(): Promise<void> {
-    try { this._cliente.set(await requisicaoApi<ClienteLogado>('/auth/me')); }
+    try { this._cliente.set(await requisicaoApi<ClienteLogado>('/auth/ativo')); }
     catch { this._cliente.set(null); }
     finally { this.sessaoCarregando.set(false); }
   }

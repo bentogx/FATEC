@@ -1,0 +1,89 @@
+.estado-pedidos,
+.lista-pedidos {
+  width: min(100% - 2rem, 52rem);
+  margin: 1rem auto 3rem;
+}
+
+.estado-pedidos {
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--cor-texto-suave);
+}
+
+.estado-pedidos.erro {
+  color: #a32645;
+}
+
+.lista-pedidos {
+  display: grid;
+  gap: 1rem;
+}
+
+.pedido {
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: var(--cor-superficie);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+}
+
+.pedido-cabecalho,
+.itens-pedido li,
+.totais-pedido p {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pedido-cabecalho {
+  align-items: flex-start;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #eadde2;
+}
+
+.pedido-cabecalho h3 {
+  margin: 0;
+  color: var(--cor-titulo);
+}
+
+.pedido-cabecalho p,
+.endereco-pedido {
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+}
+
+.pedido-status {
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: #f8e9ef;
+  color: var(--cor-titulo);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.itens-pedido {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+  list-style: none;
+}
+
+.totais-pedido {
+  width: min(100%, 20rem);
+  margin-left: auto;
+}
+
+.totais-pedido p {
+  margin: 0.35rem 0;
+}
+
+.totais-pedido .total {
+  padding-top: 0.55rem;
+  border-top: 1px solid #eadde2;
+  color: var(--cor-titulo);
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .pedido { padding: 1rem; }
+  .pedido-cabecalho { flex-direction: column; }
+}

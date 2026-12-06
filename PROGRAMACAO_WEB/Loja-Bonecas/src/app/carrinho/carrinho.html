@@ -3,6 +3,14 @@
   <p>Confira seus itens antes de finalizar a compra.</p>
 </section>
 
+@if (sincronizando()) {
+  <p role="status">Atualizando produtos do carrinho...</p>
+} @else if (erroApi()) {
+  <p role="alert">Não foi possível atualizar o carrinho pela API. Confira se o backend está aberto.</p>
+} @else if (estoqueAtualizado()) {
+  <p role="status">Atualizamos os itens conforme o estoque atual.</p>
+}
+
 @if (carrinho.itens().length === 0) {
   <section class="estado-vazio">
     <p>Seu carrinho está vazio.</p>

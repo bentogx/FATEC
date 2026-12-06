@@ -40,9 +40,10 @@ O Hibernate cria/atualiza as tabelas `clientes`, `pedidos`, `itens_pedido` e `me
 
 - `POST /api/auth/cadastro` — cria uma conta com nome, e-mail, CPF, data de nascimento e senha. O CPF passa por validação de dígitos e a senha é armazenada com BCrypt. O cadastro já inicia a sessão.
 - `POST /api/auth/login` — autentica com e-mail e senha.
-- `GET /api/auth/me` — retorna os dados da própria sessão (nome, e-mail, CPF e data de nascimento); exige login.
+- `GET /api/auth/ativo` — retorna os dados da própria sessão (nome, e-mail, CPF e data de nascimento); exige login.
 - `POST /api/auth/logout` — encerra a sessão.
 - `POST /api/pedidos` — grava pedido para a conta autenticada e desconta o estoque. Envie `{ "itens": [{ "produtoId": 1, "quantidade": 2 }], "endereco": { "cep": "01001-000", "numero": "10", "complemento": "Apto 2" } }`; o backend consulta os preços e o endereço e calcula o frete.
+- `GET /api/pedidos/meus` — lista os pedidos e itens da conta autenticada; a página “Meus pedidos” usa essa rota.
 - `GET /api/entrega/cep/{cep}` — consulta logradouro, bairro, cidade e UF pelo ViaCEP.
 - `GET /api/entrega/frete/{uf}` — informa a estimativa regional de frete.
 - `POST /api/contato` — grava mensagens enviadas pelo formulário.

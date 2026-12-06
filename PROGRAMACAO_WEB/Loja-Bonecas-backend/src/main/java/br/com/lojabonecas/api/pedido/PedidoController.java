@@ -27,6 +27,39 @@ public class PedidoController {
             @NotBlank @Size(max=20) String numero, @Size(max=120) String complemento) {}
     public record PedidoRequest(@NotEmpty @Valid List<ItemRequest> itens, @NotNull @Valid EnderecoRequest endereco) {}
     public record PedidoResponse(Long id, BigDecimal subtotal, BigDecimal frete, BigDecimal total, String status) {}
+    public record ItemHistoricoResponse(Long produtoId, String nome, Integer quantidade,
+            BigDecimal precoUnitario, BigDecimal subtotal) {}
+    public record PedidoHistoricoResponse(Long id, String criadoEm, String status, BigDecimal subtotal,
+            BigDecimal frete, BigDecimal total, String endereco, List<ItemHistoricoResponse> itens) {}
+
+    @GetMapping
+    @Transactional(readOnly = true)
+    public List<PedidoHistoricoResponse> meus(HttpServletRequest request) {
+        HttpSession session = request.getSession(false);
+        if (session == null || !(session.getAttribute("clienteId") instanceof Long clienteId)) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Faça login para ver seus pedidos.");
+        }
+
+        return pedidos.buscarHistoricoDoCliente(clienteId).stream()
+                .map(pedido -> {
+                    List<ItemHistoricoResponse> itens = pedido.getItens().stream()
+                            .map(item -> new ItemHistoricoResponse(item.getProdutoId(), item.getNomeProduto(),
+                                    item.getQuantidade(), item.getPrecoUnitario(),
+                                    item.getPrecoUnitario().multiply(BigDecimal.valueOf(item.getQuantidade()))))
+                            .toList();
+                    BigDecimal subtotal = itens.stream().map(ItemHistoricoResponse::subtotal)
+                            .reduce(BigDecimal.ZERO, BigDecimal::add);
+                    String endereco = String.join(", ", List.of(pedido.getLogradouro(), pedido.getNumero(),
+                            pedido.getBairro(), pedido.getCidade() + " - " + pedido.getUf(), pedido.getCep())
+                            .stream().filter(parte -> parte != null && !parte.isBlank()).toList());
+                    if (pedido.getComplemento() != null && !pedido.getComplemento().isBlank()) {
+                        endereco += " — " + pedido.getComplemento();
+                    }
+                    return new PedidoHistoricoResponse(pedido.getId(), pedido.getCriadoEm().toString(),
+                            pedido.getStatus(), subtotal, pedido.getFrete(), pedido.getTotal(), endereco, itens);
+                })
+                .toList();
+    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)

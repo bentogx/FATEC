@@ -20,6 +20,7 @@
       <a routerLink="/contato" routerLinkActive="ativo">Contato</a>
       @if (auth.cliente(); as cliente) {
         <span class="saudacao-cliente">Olá, {{ cliente.nome }}</span>
+        <a routerLink="/meus-pedidos" routerLinkActive="ativo">Meus pedidos</a>
         <button class="botao-conta" type="button" (click)="abrirMinhaConta()">Minha conta</button>
         <button class="botao-sair" type="button" (click)="sair()">Sair</button>
       } @else {
